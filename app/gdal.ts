@@ -1,11 +1,12 @@
 import initGdalJs from "gdal3.js";
+import { createGdalPaths, GDAL_WASM_URL } from "./gdalPaths";
 
+// `import.meta.env.BASE_URL` is replaced at build time with the `--base`
+// value ("/" for the root deploy, "/gdd-preview/" for the preview deploy).
+// The two local GDAL files therefore follow the mount point, while the
+// oversized WASM binary keeps loading from the external jsDelivr CDN.
 const Gdal = initGdalJs({
-  paths: {
-    js:   "/gdal3.js",
-    data: "/gdal3WebAssembly.data",
-    wasm: "https://cdn.jsdelivr.net/npm/gdal3.js@2.8.1/dist/package/gdal3WebAssembly.wasm",
-  },
+  paths: createGdalPaths(import.meta.env.BASE_URL, GDAL_WASM_URL),
 });
 
 export function getGdalJs() {
